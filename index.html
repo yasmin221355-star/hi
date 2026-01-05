@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملاذك الآمن | ✨</title>
+    <style>
+        :root {
+            --primary: #a389d4;
+            --accent: #ffdde1;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fdfbfb;
+            margin: 0;
+            overflow-x: hidden;
+            color: #444;
+            /* خلفية متحركة ناعمة */
+            background: linear-gradient(-45deg, #fdfbfb, #ebf5fb, #fff5f5, #f5f9ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* الإيموجيز المتطايرة */
+        .emoji-fly {
+            position: fixed;
+            bottom: -50px;
+            z-index: -1;
+            font-size: 28px;
+            animation: flyUp 10s linear infinite;
+            opacity: 0.6;
+            filter: drop-shadow(0 0 5px rgba(0,0,0,0.05));
+        }
+
+        @keyframes flyUp {
+            from { transform: translateY(0) rotate(0deg); left: var(--x); }
+            to { transform: translateY(-120vh) rotate(720deg); left: var(--x); }
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            animation: fadeInDown 1.2s ease-out;
+        }
+
+        header h1 { 
+            font-size: 3rem; 
+            background: linear-gradient(to right, #a389d4, #ff9a9e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0; 
+            font-weight: 700;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            border-radius: 40px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 420px;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px rgba(163, 137, 212, 0.15);
+            background: #fff;
+        }
+
+        /* تأثير اللمعان عند التحويم */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, transparent 70%);
+            opacity: 0;
+            transition: 0.5s;
+        }
+        .card:hover::before { opacity: 0.3; }
+
+        .s1 { border-top: 8px solid #a1c4fd; }
+        .s2 { border-top: 8px solid #ffdde1; }
+        .s3 { border-top: 8px solid #d4fc79; }
+        .s4 { border-top: 8px solid #f9d423; }
+
+        .icon { 
+            font-size: 4rem; 
+            margin-bottom: 20px; 
+            display: inline-block;
+            animation: bounce 3s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .display-text { 
+            font-size: 1.25rem; 
+            line-height: 1.9; 
+            color: #555; 
+            margin: 20px 0; 
+            min-height: 160px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-weight: 500;
+        }
+
+        button {
+            background: linear-gradient(135deg, #a389d4 0%, #8e74be 100%);
+            color: white; 
+            border: none; 
+            padding: 16px 45px; 
+            border-radius: 50px;
+            font-size: 1.1rem; 
+            cursor: pointer; 
+            transition: 0.4s; 
+            align-self: center;
+            box-shadow: 0 10px 20px rgba(163, 137, 212, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+        
+        button:hover { 
+            transform: scale(1.1); 
+            box-shadow: 0 15px 25px rgba(163, 137, 212, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* خاص بالذكرى 4 عشان التنسيق */
+        #t2 { font-size: 1.15rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>✨ مَلاذك الآمن ✨</h1>
+        <p>اضغط على الأزرار لاكتشاف المفاجآت</p>
+    </header>
+
+    <div class="container">
+        <div class="card s1">
+            <div>
+                <span class="icon">📖</span>
+                <h2 style="color:#7fa9ee">آيات طمأنينة</h2>
+                <div id="t1" class="display-text">﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</div>
+            </div>
+            <button onclick="next(1)">رسالة أخرى ✨</button>
+        </div>
+
+        <div class="card s2">
+            <div>
+                <span class="icon">💭</span>
+                <h2 style="color:#f29fa9">فاكر لما؟</h2>
+                <div id="t2" class="display-text">لحظات مفيش زيها.. فاكر؟</div>
+            </div>
+            <button onclick="next(2)">ذكرى تانية ✨</button>
+        </div>
+
+        <div class="card s3">
+            <div>
+                <span class="icon">🤍</span>
+                <h2 style="color:#9ad42e">كلام ليك</h2>
+                <div id="t3" class="display-text">رسائل محتاج تسمعها النهاردة..</div>
+            </div>
+            <button onclick="next(3)">كلمة كمان ✨</button>
+        </div>
+
+        <div class="card s4">
+            <div>
+                <span class="icon">☁️</span>
+                <h2 style="color:#e6be00">نسمات هدوء</h2>
+                <div id="t4" class="display-text">خد نفس عميق.. كل شيء هيبقي تمام.</div>
+            </div>
+            <button onclick="next(4)">نسمة أخرى ✨</button>
+        </div>
+    </div>
+
+    <script>
+        // إيموجيز بتطير بألوان وأحجام مختلفة
+        const emojis = ['✨', '🌸', '☁️', '🌙', '⭐', '🕊️', '🤍', '🎈', '🧸'];
+        function createEmoji() {
+            const e = document.createElement('div');
+            e.className = 'emoji-fly';
+            e.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            e.style.setProperty('--x', Math.random() * 100 + 'vw');
+            e.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            e.style.animationDuration = (Math.random() * 5 + 8) + 's';
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 10000);
+        }
+        setInterval(createEmoji, 1500);
+
+        const content = {
+            1: [
+                "﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾ ✨", 
+                "﴿وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ﴾ ✨", 
+                "﴿وَاصْبِرْ لِحُكْمِ رَبِّكَ فَإِنَّكَ بِأَعْيُنِنَا﴾ ✨", 
+                "﴿اللَّهُ لَطِيفٌ بِعِبَادِهِ﴾ ✨"
+            ],
+            2: [
+                "1. فاكر اول مرة اتكلمنا.. انت كنت مستغرب مين ياسمين اللي ظهرت في حياتك فجأة كدة و مش فاهم ازاي و منين و امتى👀❤️",
+                "2. فاكر اول شات بينا؟ قولتلي بالنص: انا كنت مش طايق الكائن اللي اسمه ياسمين ده اللي ظهر ف حياتي و ف كل كول مع رحمة و كدة.. بس بجد معرفة لذيذة و شكلها مطولة و اهو الحمدلله طولت😉❤️",
+                "3. فاكر اول مرة اتقابلنا؟ كانت مقابلة غريبة فشخ و كإننا عارفين بعض و بنتقابل كل يوم😂🥰",
+                "4. فاكر الهدية؟ على فكرة معايا Screen record مدته دقيقة ليك و انت بتعمل unboxing بس للاسف ملحقتش لقطة حضن المخدة🌚"
+            ],
+            3: [
+                "إنت إنسان جميل وتستحق كل حاجة حلوة.. ✨", 
+                "وجودك في حياة اللي حواليك بيعمل فرق كبير.. 🌸", 
+                "على مهلك، مفيش حاجة تستاهل تضغط نفسك.. ☁️"
+            ],
+            4: [
+                "ارخِ عضلاتك وخذ نفساً عميقاً.. 🌬️", 
+                "كل شيء سيكون على ما يرام في النهاية.. 🌱", 
+                "أنت الآن في مكانك الهادئ، اترك الهموم خلفك.. 🌙"
+            ]
+        };
+
+        const indices = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        function next(n) {
+            const el = document.getElementById(`t${n}`);
+            el.style.transform = "scale(0.9) opacity: 0";
+            el.style.opacity = "0";
+            
+            setTimeout(() => {
+                el.innerText = content[n][indices[n]];
+                el.style.transform = "scale(1)";
+                el.style.opacity = "1";
+                indices[n] = (indices[n] + 1) % content[n].length;
+            }, 400);
+        }
+    </script>
+</body>
+</html>
